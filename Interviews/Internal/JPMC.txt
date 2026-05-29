@@ -1,0 +1,110 @@
+Aware IOT
+
+process 
+encyt
+reading
+
+sta
+sing
+factory
+
+webhook - 
+open
+closed - good 
+half open/ closed 
+fallback method 
+
+match
+invoices 
+lot of data - messages - 
+mismatch 
+
+SAGA
+calcu engine - yes or no 
+ert - status code 
+
+503, 504 - 100+ errors 
+
+
+
+UI - endpoint - 
+
+
+{}{} 
+[][] - valid 
+[} - not vaild
+
+
+String s = "ababcbb"
+
+aaaacb
+
+StringBuilder s1 = new StringBuilder(s.length);
+
+for(i =0; i<s.length;i++)
+char a = s.charAt(i);
+
+
+Hashset<Charcter> char = new HashSet<>();
+
+s.toChars().map(c -> (char)c)
+.filter( a -> (a !=char.getOrDeafault())
+.findfirst();
+
+Design patterns 
+Types of saga 
+How it will be done inside saga with real world example 
+How deployment is done with ci cd with example
+ 
+Aws services 
+ECR 
+ECS 
+NLB vs ALB 
+What are subnets ?
+What will be in private and public subnets ?
+How to connect to priavte subnet from local system?
+ 
+How internally load balancer works ?
+What does api gateway do nd how to configure it ? 
+How is traffic routed into the pods if many pods ? 
+How handshake happens for networks ? may be SSL/TLS. 
+ 
+Kafka 
+If consumers stops what will be issues ?
+How retry works there ? 
+How you handle more load in kafka ? If more massages comes ? 
+How to move from dead letter queque to consumer?
+ 
+Db 
+How to check schemas of AWS deployment db ? 
+How to create dbs scripts on fly ? 
+How to update tabeles on fly ?
+ 
+Coding
+1. {}{} 
+[][] - valid 
+[} - not vaild
+2. find largest substring from String s = "abcabcbb" 
+3. String s = "ababcbb" find non-reapting elemet by streams
+ 
+
+
+Can you explain about you recent projects?
+Can you describe the arch of your project ?
+How to you handle millions of messages in Kafka ?
+How many partitions needed for huge load of Kafka for iot?
+How do you divided the traffics for pods for many messages ?
+How do you calculate how many pods needed for your applications? 
+How you configure connections for your SQL ?
+How a spring boot can handle many messages with SQL operations and NoSQL and cloud connections ? 
+
+
+What is TPS ?
+What is greenfiled project ?
+
+
+
+
+
+
+

@@ -1,0 +1,30 @@
+Project Role : Custom Software Engineer
+Project Role Description : Develop custom software solutions to design, code, and enhance components across systems or applications. 
+Use modern frameworks and agile practices to deliver scalable, high-performing solutions tailored to specific business needs.
+Must have skills : Spring Boot
+Good to have skills : NA
+Educational Qualification : Minimum 15 years of full time education
+
+Project Role : Application Developer 
+Project Role Description : Design, build and configure applications to meet business process and application requirements. 
+Must have Skills : Spring Boot 
+Good to Have Skills : 
+Job Requirements : 
+Key Responsibilities : 
+Expected to be an SME.- Collaborate and manage the team to perform.
+- Responsible for team decisions.
+- Engage with multiple teams and contribute on key decisions
+.- Provide solutions to problems for their immediate team and across multiple teams.
+- Mentor junior team members to enhance their skills and knowledge.
+- Facilitate regular team meetings to discuss progress and address any roadblocks.
+- Shift C is mandatory 
+Technical Experience : 
+Must To Have Skills: Proficiency in Spring Boot.
+- Experience with microservices architecture and RESTful APIs.
+- Strong understanding of application design patterns and best practices.
+- Familiarity with cloud platforms such as AWS or Azure.- Knowledge of database management systems and SQL. 
+Professional Attributes : 
+1: Strong team facilitation skills
+2: Strong interpersonal skills including conflict resolution skills 
+3: Excellent oral and written communication skills with all levels of the organization 
+Educational Qualification: Minimum 15 years of full time education Additional Information :

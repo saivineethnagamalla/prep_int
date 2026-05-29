@@ -1,0 +1,30 @@
+
+
+
+
+@RestController
+@RequestMapping("api/v1/customers")
+public class CustomerController {
+
+private CustomerService customerService;
+
+private CustomerController(CustomerService customerService){
+this.customerService = customerService;
+
+@PostMapping("/create")
+public ResponseEntity<CustomerResponseDto> createCustomer(@Valid @RequestBody CustomerRequestDto customerRequestDto)
+
+CustomerResponseDto custCreated = customerService.create(customerRequestDto);
+
+return new ResponseEntity<>(custCreated, HttpStatus.CREATED);
+
+}
+@GetMapping("{/id}")
+public ResponseEntity<CustomerResponseDto> getCustomerById(@PathVariable Long id, @RequestParam String test){
+
+CustomerResponseDto custResponse = customerService.getById(id);
+
+return ResponseEntity.ok(custResponse);
+
+
+}

@@ -1,0 +1,678 @@
+1. Main fetaurs of oops
+Object-Oriented Programming (**OOPs**) is a programming paradigm that organizes software design around **objects**
+ rather than functions and logic. Here are its **main features**:
+
+### **1. Encapsulation**
+- **Definition**: Encapsulation is the bundling of data and methods that operate on the data into a single unit (class).
+- **Benefit**: Protects data from unintended modification by restricting direct access.
+
+### **2. Inheritance**
+- **Definition**: Allows a class to inherit properties and behaviors from another class.
+- **Benefit**: Promotes code reuse and reduces redundancy.
+
+### **3. Polymorphism**
+- **Definition**: Enables a single interface to represent different types of objects.
+- **Benefit**: Improves flexibility and scalability in code.
+
+### **4. Abstraction**
+- **Definition**: Hides implementation details and only exposes necessary functionalities.
+- **Benefit**: Simplifies complex systems and enhances security.
+
+### **5. Classes & Objects**
+- **Definition**: A **class** is a blueprint for creating objects, and an **object** is an instance of a class.
+- **Benefit**: Helps model real-world entities in programming.
+
+### **6. Dynamic Binding**
+- **Definition**: Method calls are resolved at runtime rather than compile-time.
+- **Benefit**: Supports runtime flexibility and extensibility.
+
+### **7. Message Passing**
+- **Definition**: Objects communicate with each other using messages (method calls).
+- **Benefit**: Facilitates modular and distributed programming.
+
+2. what is Polymorphism?
+Polymorphism is a **core concept** in Object-Oriented Programming (**OOP**) that allows objects to take **multiple forms**.
+ It enables a single interface to represent different types of objects, making code more **flexible, scalable, and reusable**.
+
+### **Types of Polymorphism**
+1. **Compile-time Polymorphism (Static Binding)**
+   - Achieved using **method overloading** and **operator overloading**.
+   - The method to be executed is determined at **compile time**.
+   - Example:
+     ```java
+     class MathOperations {
+         void add(int a, int b) {
+             System.out.println("Sum: " + (a + b));
+         }
+         void add(double a, double b) {
+             System.out.println("Sum: " + (a + b));
+         }
+     }
+     public class Main {
+         public static void main(String[] args) {
+             MathOperations obj = new MathOperations();
+             obj.add(5, 10);  // Calls int version
+             obj.add(5.5, 10.5);  // Calls double version
+         }
+     }
+     ```
+   - **Output:**
+     ```
+     Sum: 15
+     Sum: 16.0
+     ```
+
+2. **Runtime Polymorphism (Dynamic Binding)**
+   - Achieved using **method overriding**.
+   - The method to be executed is determined at **runtime**.
+   - Example:
+     ```java
+     class Animal {
+         void makeSound() {
+             System.out.println("Animal makes a sound");
+         }
+     }
+     class Dog extends Animal {
+         @Override
+         void makeSound() {
+             System.out.println("Dog barks");
+         }
+     }
+     public class Main {
+         public static void main(String[] args) {
+             Animal myPet = new Dog();  // Runtime polymorphism
+             myPet.makeSound();  // Calls Dog's overridden method
+         }
+     }
+     ```
+   - **Output:**
+     ```
+     Dog barks
+     ```
+
+### **Benefits of Polymorphism**
+- **Code Reusability**: Reduces duplication by allowing different implementations under a common interface.
+- **Flexibility**: Enables dynamic method invocation at runtime.
+- **Scalability**: Makes it easier to extend and modify code.
+
+3. Checked vs. Runtime Exceptions ??
+### **Checked vs. Runtime Exceptions in Java**
+Exceptions in Java are classified into **checked exceptions** and **runtime exceptions** (also called **unchecked exceptions**). 
+Here’s how they differ:
+
+### **1. Checked Exceptions**
+- **Definition**: Checked exceptions are **checked at compile time**, meaning the compiler forces the 
+programmer to handle them using `try-catch` or `throws`.
+- **Cause**: Usually caused by **external factors** like file I/O, database access, or network issues.
+- **Handling Requirement**: Must be explicitly handled using `try-catch` or declared using `throws`.
+- **Examples**:
+  - `IOException` (Occurs when file operations fail)
+  - `SQLException` (Occurs when database access fails)
+  - `FileNotFoundException` (Occurs when a file is missing)
+
+#### **Example of a Checked Exception**
+```java
+import java.io.*;
+
+public class CheckedExceptionExample {
+    public static void main(String[] args) {
+        try {
+            FileReader file = new FileReader("nonexistent.txt"); // May cause FileNotFoundException
+        } catch (FileNotFoundException e) {
+            System.out.println("File not found: " + e.getMessage());
+        }
+    }
+}
+```
+
+### **2. Runtime Exceptions (Unchecked Exceptions)**
+- **Definition**: Runtime exceptions occur **during execution** and are **not checked at compile time**.
+- **Cause**: Usually caused by **programming errors** like invalid array indexing or null references.
+- **Handling Requirement**: Not required to be explicitly handled.
+- **Examples**:
+  - `NullPointerException` (Occurs when accessing a null object)
+  - `ArrayIndexOutOfBoundsException` (Occurs when accessing an invalid array index)
+  - `ArithmeticException` (Occurs when dividing by zero)
+
+#### **Example of a Runtime Exception**
+```java
+public class RuntimeExceptionExample {
+    public static void main(String[] args) {
+        int[] numbers = {1, 2, 3};
+        System.out.println(numbers[5]); // Causes ArrayIndexOutOfBoundsException
+    }
+}
+```
+
+### **Key Differences**
+| Feature | Checked Exception | Runtime Exception |
+|---------|------------------|------------------|
+| **Checked at Compile Time?** | Yes | No |
+| **Handling Required?** | Yes (`try-catch` or `throws`) | No (optional) |
+| **Cause** | External factors (file, database, network) | Programming errors (null, array index, arithmetic) |
+| **Examples** | `IOException`, `SQLException` | `NullPointerException`, `ArrayIndexOutOfBoundsException` |
+
+---------------------------
+
+4.
+interface MyInterface1{
+   public static int num = 100;
+   public default void display() {
+      System.out.println("display method of MyInterface1");
+   }
+}
+interface MyInterface2{
+   public static int num = 1000;
+   public default void display() {
+      System.out.println("display method of MyInterface2");
+   }
+}
+class InterfaceExample implements MyInterface1, MyInterface2{
+public static void main(String args[]) {
+      InterfaceExample obj = new InterfaceExample();
+      obj.display();
+   }
+}
+
+Issue:
+Your code is trying to implement two interfaces (MyInterface1 and MyInterface2) 
+that both have default methods with the same name (display()). 
+This creates an issue because Java does not know which display() method to call, leading to a compile-time error.
+
+Solution:
+You need to override the display() method in InterfaceExample and decide which interface’s method to call explicitly.
+
+---------------------------
+5. 
+interface MyInterface1{
+   public static int num = 100;
+   public default void display() {
+      System.out.println("display method of MyInterface1");
+   }
+}
+interface MyInterface2{
+   public static int num = 1000;
+   public default void display() {
+      System.out.println("display method of MyInterface2");
+   }
+}
+class InterfaceExample implements MyInterface1, MyInterface2{
+public static void main(String args[]) {
+      InterfaceExample obj = new InterfaceExample();
+      obj.display();
+   }
+     public void display() {
+      System.out.println("display method of InterfaceExample");
+   }
+}
+
+
+Since Java does not allow multiple inherited default methods with the same name, overriding the method ensures clarity in execution.
+
+
+Expected Output:
+display method of InterfaceExample
+
+
+------------------
+---------------------------------------------------------------------------------
+
+6. 
+
+1]Employee Table:
+Id,	Name, Salary, Dept_Id
+1  	A 		1000	101
+2	B 		2000	101
+3	C		3000	102
+4	D 		3001	102
+Department Table:
+Dept_Id, Dept_Name
+101		  	DEV
+102			QA
+Fetch emplyee name, salary and department name having highest salary in each department
+
+select emp.name,emp.salary,dep.name from Employee emp JOIN Department dep ON emp.Dept_Id == dep.Dept_Id 
+where emp.salary = (select MAX(salary) from Employee emp1 where emp1.Dept_Id = emp.Dept_Id)
+
+7. Cyclic Barrier, CountDownLatch concepts
+Threads
+
+### **CyclicBarrier vs. CountDownLatch in Java**
+Both **CyclicBarrier** and **CountDownLatch** are synchronization mechanisms in Java, but they serve different purposes.
+
+---
+
+### **1. CountDownLatch**
+- **Purpose**: Allows one or more threads to wait until a set of operations in other threads completes.
+- **Behavior**: Once the latch reaches zero, all waiting threads proceed.
+- **Usage**: Typically used when a thread must wait for multiple tasks to finish before continuing.
+- **Key Feature**: **One-time use** (cannot be reset).
+
+#### **Example of CountDownLatch**
+```java
+import java.util.concurrent.CountDownLatch;
+
+class Worker extends Thread {
+    private CountDownLatch latch;
+
+    Worker(CountDownLatch latch) {
+        this.latch = latch;
+    }
+
+    public void run() {
+        System.out.println(Thread.currentThread().getName() + " finished work.");
+        latch.countDown(); // Decrease latch count
+    }
+}
+
+public class CountDownLatchExample {
+    public static void main(String[] args) throws InterruptedException {
+        CountDownLatch latch = new CountDownLatch(3);
+
+        new Worker(latch).start();
+        new Worker(latch).start();
+        new Worker(latch).start();
+
+        latch.await(); // Waits until count reaches zero
+        System.out.println("All workers finished. Proceeding...");
+    }
+}
+```
+### **Output**
+```
+Thread-0 finished work.
+Thread-1 finished work.
+Thread-2 finished work.
+All workers finished. Proceeding...
+```
+
+---
+
+### **2. CyclicBarrier**
+- **Purpose**: Allows a set of threads to wait for each other at a common barrier point.
+- **Behavior**: Once all threads reach the barrier, they proceed together.
+- **Usage**: Useful when multiple threads must synchronize at certain points.
+- **Key Feature**: **Reusable** (can be reset and used again).
+
+#### **Example of CyclicBarrier**
+```java
+import java.util.concurrent.CyclicBarrier;
+
+class Task implements Runnable {
+    private CyclicBarrier barrier;
+
+    Task(CyclicBarrier barrier) {
+        this.barrier = barrier;
+    }
+
+    public void run() {
+        try {
+            System.out.println(Thread.currentThread().getName() + " waiting at barrier...");
+            barrier.await(); // Waits for all threads
+            System.out.println(Thread.currentThread().getName() + " crossed the barrier!");
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}
+
+public class CyclicBarrierExample {
+    public static void main(String[] args) {
+        CyclicBarrier barrier = new CyclicBarrier(3, () -> System.out.println("All threads reached the barrier!"));
+
+        new Thread(new Task(barrier)).start();
+        new Thread(new Task(barrier)).start();
+        new Thread(new Task(barrier)).start();
+    }
+}
+```
+### **Output**
+```
+Thread-0 waiting at barrier...
+Thread-1 waiting at barrier...
+Thread-2 waiting at barrier...
+All threads reached the barrier!
+Thread-0 crossed the barrier!
+Thread-1 crossed the barrier!
+Thread-2 crossed the barrier!
+```
+
+---
+
+### **Key Differences**
+| Feature | CountDownLatch | CyclicBarrier |
+|---------|---------------|--------------|
+| **Purpose** | Waits for tasks to complete | Synchronizes threads at a common point |
+| **Resettable?** | No (one-time use) | Yes (can be reused) |
+| **Thread Behavior** | Threads wait until count reaches zero | Threads wait for each other |
+| **Use Case** | Waiting for multiple tasks to finish | Synchronizing multiple threads |
+
+
+7b.semaphores also very importent in threads
+ 
+### **Semaphores in Java**
+A **semaphore** is a synchronization mechanism that controls access to a shared resource by using a **permit-based system**. 
+It helps manage **concurrent threads** and prevent race conditions.
+
+---
+
+### **1. How Semaphores Work**
+- A **semaphore** maintains a **count** of available permits.
+- Threads must **acquire** a permit before accessing the resource.
+- Once done, they **release** the permit, allowing other threads to proceed.
+- If no permits are available, the thread **waits** until one is released.
+
+---
+
+### **2. Types of Semaphores**
+1. **Binary Semaphore** (similar to a lock)
+   - Allows only **one thread** at a time.
+   - Used for **mutual exclusion**.
+
+2. **Counting Semaphore**
+   - Allows **multiple threads** to access a resource.
+   - Useful for **limiting concurrent access**.
+
+---
+
+### **3. Example: Using Semaphores in Java**
+```java
+import java.util.concurrent.Semaphore;
+
+class SharedResource {
+    private Semaphore semaphore = new Semaphore(2); // Allows 2 threads at a time
+
+    void accessResource(String threadName) {
+        try {
+            semaphore.acquire(); // Acquire a permit
+            System.out.println(threadName + " is accessing the resource...");
+            Thread.sleep(2000); // Simulate work
+            System.out.println(threadName + " is done.");
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        } finally {
+            semaphore.release(); // Release the permit
+        }
+    }
+}
+
+public class SemaphoreExample {
+    public static void main(String[] args) {
+        SharedResource resource = new SharedResource();
+
+        Thread t1 = new Thread(() -> resource.accessResource("Thread-1"));
+        Thread t2 = new Thread(() -> resource.accessResource("Thread-2"));
+        Thread t3 = new Thread(() -> resource.accessResource("Thread-3"));
+
+        t1.start();
+        t2.start();
+        t3.start();
+    }
+}
+```
+
+### **Expected Output**
+```
+Thread-1 is accessing the resource...
+Thread-2 is accessing the resource...
+Thread-1 is done.
+Thread-2 is done.
+Thread-3 is accessing the resource...
+Thread-3 is done.
+```
+- **Only two threads** access the resource at a time.
+- The third thread **waits** until a permit is released.
+
+---
+
+### **4. Key Methods in `Semaphore` Class**
+| Method | Description |
+|--------|------------|
+| `acquire()` | Blocks until a permit is available. |
+| `release()` | Releases a permit, allowing another thread to proceed. |
+| `tryAcquire()` | Attempts to acquire a permit without blocking. |
+| `availablePermits()` | Returns the number of available permits. |
+
+---
+
+### **5. Use Cases of Semaphores**
+✅ **Database Connection Pooling** – Limits the number of active connections.  
+✅ **Rate Limiting** – Controls API request frequency.  
+✅ **Thread Synchronization** – Prevents race conditions in multi-threaded applications.  
+
+
+8. Callable vs. Runnable
+
+### **Callable vs. Runnable in Java Threads**
+Both **Callable** and **Runnable** are interfaces used for **multithreading** in Java, 
+but they have key differences in functionality.
+
+---
+
+### **1. Runnable Interface**
+- **Purpose**: Represents a task that can be executed by a thread.
+- **Method**: Contains a single method `run()`, which does **not return a value**.
+- **Exception Handling**: Cannot throw checked exceptions.
+- **Execution**: Can be executed using `Thread` or `ExecutorService`.
+
+#### **Example of Runnable**
+```java
+class MyRunnable implements Runnable {
+    public void run() {
+        System.out.println("Runnable thread is running...");
+    }
+}
+
+public class RunnableExample {
+    public static void main(String[] args) {
+        Thread t1 = new Thread(new MyRunnable());
+        t1.start();
+    }
+}
+```
+### **Output**
+```
+Runnable thread is running...
+```
+
+---
+
+### **2. Callable Interface**
+- **Purpose**: Represents a task that returns a result.
+- **Method**: Contains a single method `call()`, which **returns a value**.
+- **Exception Handling**: Can throw checked exceptions.
+- **Execution**: Can only be executed using `ExecutorService`.
+
+#### **Example of Callable**
+```java
+import java.util.concurrent.*;
+
+class MyCallable implements Callable<String> {
+    public String call() throws Exception {
+        return "Callable thread executed!";
+    }
+}
+
+public class CallableExample {
+    public static void main(String[] args) throws Exception {
+        ExecutorService executor = Executors.newSingleThreadExecutor();
+        Future<String> future = executor.submit(new MyCallable());
+
+        System.out.println(future.get()); // Retrieves the result
+        executor.shutdown();
+    }
+}
+```
+### **Output**
+```
+Callable thread executed!
+```
+
+---
+
+### **3. Key Differences**
+| Feature | Runnable | Callable |
+|---------|---------|---------|
+| **Return Value** | No | Yes (`call()` returns a result) |
+| **Exception Handling** | Cannot throw checked exceptions | Can throw checked exceptions |
+| **Execution** | `Thread` or `ExecutorService` | Only `ExecutorService` |
+| **Method** | `run()` | `call()` |
+
+---
+
+### **4. When to Use Which?**
+✅ Use **Runnable** when you don’t need a return value.  
+✅ Use **Callable** when you need a result or exception handling.  
+
+
+
+9. Facade
+
+The **Facade Pattern** is a **structural design pattern** that provides a **simplified interface** to a complex system. 
+It helps reduce dependencies between clients and subsystems by introducing a **single entry point** for interaction.
+
+### **Key Features of the Facade Pattern**
+- **Simplifies complex systems**: Provides a unified interface to multiple subsystems.
+- **Encapsulates implementation details**: Hides the complexity of underlying components.
+- **Improves maintainability**: Reduces dependencies between clients and subsystems.
+- **Enhances usability**: Makes it easier for clients to interact with the system.
+
+### **Example Use Case**
+Imagine a **home automation system** with multiple subsystems like **lights, air conditioning, and security**.
+ Instead of interacting with each subsystem separately, a **Facade class** provides a single method to control everything.
+
+### **Implementation in Java**
+```java
+// Subsystems
+class Lights {
+    void turnOn() { System.out.println("Lights turned ON"); }
+    void turnOff() { System.out.println("Lights turned OFF"); }
+}
+
+class AirConditioner {
+    void start() { System.out.println("Air Conditioner started"); }
+    void stop() { System.out.println("Air Conditioner stopped"); }
+}
+
+class SecuritySystem {
+    void activate() { System.out.println("Security System activated"); }
+    void deactivate() { System.out.println("Security System deactivated"); }
+}
+
+// Facade Class
+class HomeAutomationFacade {
+    private Lights lights = new Lights();
+    private AirConditioner ac = new AirConditioner();
+    private SecuritySystem security = new SecuritySystem();
+
+    void leaveHome() {
+        lights.turnOff();
+        ac.stop();
+        security.activate();
+        System.out.println("Home is secured!");
+    }
+
+    void returnHome() {
+        lights.turnOn();
+        ac.start();
+        security.deactivate();
+        System.out.println("Welcome home!");
+    }
+}
+
+// Client Code
+public class FacadePatternDemo {
+    public static void main(String[] args) {
+        HomeAutomationFacade home = new HomeAutomationFacade();
+        home.leaveHome();
+        home.returnHome();
+    }
+}
+```
+
+### **Output**
+```
+Lights turned OFF
+Air Conditioner stopped
+Security System activated
+Home is secured!
+Lights turned ON
+Air Conditioner started
+Security System deactivated
+Welcome home!
+```
+
+### **Advantages of the Facade Pattern**
+- **Reduces complexity** by providing a single interface.
+- **Improves code readability** and maintainability.
+- **Decouples clients from subsystem details**.
+
+
+10. 
+The **Template Callback Pattern** is a combination of the **Template Method Pattern** and **Callback Mechanism**, 
+commonly used in frameworks to provide flexibility while maintaining a structured workflow.
+
+### **1. Template Method Pattern**
+- Defines the **skeleton** of an algorithm in a **superclass**.
+- Allows **subclasses** to override specific steps without changing the overall structure.
+- Example: **Servlet's `doGet()` and `doPost()` methods** in Java.
+
+### **2. Callback Mechanism**
+- A **callback** is a function or method passed as an argument to another function.
+- Allows **custom behavior** to be injected dynamically.
+- Example: **Event listeners in JavaScript**.
+
+### **3. Combining Template Method & Callback**
+- The **Template Callback Pattern** provides a **fixed structure** while allowing **custom behavior** via callbacks.
+- Used in frameworks like **Spring** for database operations.
+
+#### **Example in Java**
+```java
+abstract class Template {
+    // Template method defining the workflow
+    final void execute() {
+        step1();
+        callback(); // Custom behavior injected via callback
+        step2();
+    }
+
+    void step1() {
+        System.out.println("Step 1: Common logic");
+    }
+
+    void step2() {
+        System.out.println("Step 2: Common logic");
+    }
+
+    abstract void callback(); // Callback method for customization
+}
+
+// Custom implementation using callback
+class CustomLogic extends Template {
+    @Override
+    void callback() {
+        System.out.println("Custom behavior injected!");
+    }
+}
+
+public class TemplateCallbackExample {
+    public static void main(String[] args) {
+        Template template = new CustomLogic();
+        template.execute();
+    }
+}
+```
+
+### **Expected Output**
+```
+Step 1: Common logic
+Custom behavior injected!
+Step 2: Common logic
+```
+
+### **Use Cases**
+✅ **Frameworks** – Spring, Struts, and Hibernate use this pattern.  
+✅ **Database Operations** – Transaction management with custom queries.  
+✅ **Event Handling** – GUI frameworks use callbacks for user interactions.  
+
+

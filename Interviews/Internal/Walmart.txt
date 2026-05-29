@@ -1,0 +1,688 @@
+Spring boot
+1. Different type of annations
+2. @ExpectionHandler
+3. @Asyc
+4. @EnableAsyc
+5. How to handle expections in spring boot 
+6. @RestController
+7. @RequestMapping
+8. @PathVariable
+9. Can be used 7 & 8 together, Can we have mutliple 8 and 7?
+
+Sure! Let's go through each of these topics in Spring Boot:
+
+### 1. Different Types of Annotations
+Spring Boot provides a variety of annotations to simplify development:
+- **`@SpringBootApplication`**: Marks the main class of a Spring Boot application.
+- **`@Component`**: Indicates a Spring-managed component.
+- **`@Service`**: Specialization of `@Component` for service layer.
+- **`@Repository`**: Specialization of `@Component` for data access layer.
+- **`@Controller`**: Marks a class as a Spring MVC controller.
+- **`@RestController`**: Combines `@Controller` and `@ResponseBody` for RESTful web services.
+- **`@RequestMapping`**: Maps HTTP requests to handler methods.
+- **`@PathVariable`**: Extracts values from URI templates.
+- **`@RequestParam`**: Extracts query parameters from the request.
+- **`@Autowired`**: Injects dependencies automatically.
+- **`@Qualifier`**: Specifies which bean to inject when multiple options are available.
+- **`@Configuration`**: Indicates a class that declares one or more `@Bean` methods.
+- **`@Bean`**: Indicates that a method produces a bean to be managed by Spring.
+
+### 2. `@ExceptionHandler`
+The `@ExceptionHandler` annotation is used to handle exceptions in specific handler classes or methods. It allows you to define methods that will be invoked when an exception is thrown:
+
+```java
+@Controller
+public class MyController {
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<String> handleException(Exception e) {
+        return new ResponseEntity<>(e.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR);
+    }
+}
+```
+
+### 3. `@Async`
+The `@Async` annotation is used to execute methods asynchronously. When applied to a method, it runs in a separate thread:
+
+```java
+@Service
+public class MyService {
+    @Async
+    public void asyncMethod() {
+        // Code to run asynchronously
+    }
+}
+```
+
+### 4. `@EnableAsync`
+The `@EnableAsync` annotation is used to enable asynchronous processing in Spring Boot. It is typically added to a configuration class:
+
+```java
+@Configuration
+@EnableAsync
+public class AsyncConfig {
+    // Configuration for async processing
+}
+```
+
+### 5. How to Handle Exceptions in Spring Boot
+Spring Boot provides several ways to handle exceptions:
+- **Default Exception Handling**: Spring Boot's default error handling mechanism.
+- **`@ExceptionHandler`**: Handles exceptions in specific controller methods.
+- **`@ControllerAdvice`**: Global exception handling across multiple controllers.
+
+Example using `@ControllerAdvice`:
+
+```java
+@ControllerAdvice
+public class GlobalExceptionHandler {
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<String> handleGlobalException(Exception e) {
+        return new ResponseEntity<>(e.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR);
+    }
+}
+```
+
+### 6. `@RestController`
+The `@RestController` annotation is a specialized version of `@Controller` that combines `@Controller` and `@ResponseBody`. It is used to create RESTful web services:
+
+```java
+@RestController
+@RequestMapping("/api")
+public class MyRestController {
+    @GetMapping("/hello")
+    public String sayHello() {
+        return "Hello, World!";
+    }
+}
+```
+
+### 7. `@RequestMapping`
+The `@RequestMapping` annotation is used to map HTTP requests to handler methods:
+
+```java
+@RestController
+@RequestMapping("/api")
+public class MyController {
+    @RequestMapping(value = "/hello", method = RequestMethod.GET)
+    public String sayHello() {
+        return "Hello, World!";
+    }
+}
+```
+
+### 8. `@PathVariable`
+The `@PathVariable` annotation is used to extract values from the URI:
+
+```java
+@RestController
+@RequestMapping("/api")
+public class MyController {
+    @GetMapping("/user/{id}")
+    public String getUser(@PathVariable("id") String userId) {
+        return "User ID: " + userId;
+    }
+}
+
+
+Threads
+Number of threads in spring boot ? = 200
+Virtual Threads
+
+
+SQL
+1. TRUNCATE
+2. can we have rollback for delete?
+
+DB joins
+DDL, DML
+
+KAFKA
+1. What is kafka
+2. What is consumer lag
+3. How to write code for kafka
+4. What are KAFKA APIS?
+consumer API, Producer API, Connect API, Stream API
+5. What is offset ?
+6. Important things in kafka ?
+7. What is pubsub?
+
+Programs
+1.
+Input: 1,0,0,1,0,1,0
+Output: 1,1,1,0,0,0,0
+
+int[] arr = {1,0,0,1,0,1,0};
+
+Arrays.sort(arr); // 0,0,0,0,1,1,1
+
+int[] sortArr = new int[];
+
+for(int i=0;i< arr.length;i++){
+sortArr[i] = arr[arr.length -1 - i];
+}
+
+1,1,1,0,0,0,0
+
+2. Vineeth
+
+String name = Vineeth;
+
+
+name.chars()
+.mapToObj(a -> (char) a)
+.collect(Collectors.groupingBy(Function.identity(), HashMap :: new, Collectors.couting())
+.filter(b -> b.getValue() ==1)
+.map(Map.Entry::getValue)
+.
+
+
+Desgin Patterns
+Saga, cqrs,cb desgin, API desgin patters
+
+
+In Spring Boot, **retry mechanisms** are commonly used to handle transient failures—like temporary network issues or service unavailability—by automatically re-invoking a failed operation. Spring provides a powerful and flexible way to implement retries using the **Spring Retry** module.
+
+Let’s go deep into how to implement and customize retries in a Spring Boot application.
+
+---
+
+## 🔁 Basic Retry with Spring Retry
+
+### 1. **Add Dependency**
+
+If you're using Maven, add this to your `pom.xml`:
+
+```xml
+<dependency>
+    <groupId>org.springframework.retry</groupId>
+    <artifactId>spring-retry</artifactId>
+</dependency>
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-aop</artifactId>
+</dependency>
+```
+
+> public static void main(String[] args) {
+        SpringApplication.run(RetryDemoApplication.class, args);
+    }
+}
+```
+
+---
+
+### 3. **Use `@Retryable` Annotation**
+
+```java
+@Service
+public class MyService {
+
+    @Retryable(
+        value = { RemoteServiceNotAvailableException.class },
+        maxAttempts = 4,
+        backoff = @Backoff(delay = 2000, multiplier = 2)
+    )
+    public void callRemoteService() {
+        System.out.println("Trying to call remote service...");
+        throw new RemoteServiceNotAvailableException("Service down");
+    }
+
+    @Recover
+    public void recover(RemoteServiceNotAvailableException e) {
+        System.out.println("Recovering after retries failed: " + e.getMessage());
+    }
+}
+```
+
+### Explanation:
+- `@Retryable`: Marks the method to be retried on failure.
+- `value`: Exception types that trigger a retry.
+- `maxAttempts`: Number of retry attempts.
+- `backoff`: Controls delay between retries.
+  - `delay`: Initial delay in milliseconds.
+  - `multiplier`: Multiplies the delay after each retry.
+- `@Recover`: Fallback method when all retries fail.
+
+---
+
+## 🔍 Going Deeper
+
+### 🔄 RetryTemplate (Programmatic Approach)
+
+If you need more control, use `RetryTemplate`:
+
+```java
+@Bean
+public RetryTemplate retryTemplate() {
+    RetryTemplate template = new RetryTemplate();
+
+    FixedBackOffPolicy backOffPolicy = new FixedBackOffPolicy();
+    backOffPolicy.setBackOffPeriod(2000);
+    template.setBackOffPolicy(backOffPolicy);
+
+    SimpleRetryPolicy retryPolicy = new SimpleRetryPolicy();
+    retryPolicy.setMaxAttempts(3);
+    template.setRetryPolicy(retryPolicy);
+
+    return template;
+}
+```
+
+Usage:
+
+```java
+@Autowired
+private RetryTemplate retryTemplate;
+
+public void performOperation() {
+    retryTemplate.execute(context -> {
+        // Your retryable logic
+        return callRemoteService();
+    });
+}
+```
+
+---
+
+### 🧪 Testing Retry Logic
+
+Use logs or counters to verify retry behavior. You can also use `Mockito` to simulate failures in unit tests.
+
+---
+
+### 📊 Advanced Features
+
+- **ExponentialBackOffPolicy**: For increasing delays.
+- **CircuitBreakerRetryPolicy**: Integrates with circuit breakers.
+- **CompositeRetryPolicy**: Combines multiple policies.
+- **RetryListener**: For logging or metrics.
+
+---
+
+Would you like a working code example or a project template to try this out?
+Yes, besides using **Spring Retry**, there are several other ways to implement retry mechanisms in a Spring Boot application, depending on your use case, flexibility needs, and external dependencies. Here's a breakdown of the most common alternatives:
+
+---
+
+## ✅ 1. **Manual Retry with Loops**
+
+You can implement retry logic manually using a `for` loop or `while` loop:
+
+```java
+public void callWithRetry() {
+    int attempts = 0;
+    int maxAttempts = 3;
+    while (attempts < maxAttempts) {
+        try {
+            callRemoteService();
+            return;
+        } catch (Exception e) {
+            attempts++;
+            if (attempts >= maxAttempts) {
+                throw e;
+            }
+            try {
+                Thread.sleep(2000); // backoff
+            } catch (InterruptedException ie) {
+                Thread.currentThread().interrupt();
+            }
+        }
+    }
+}
+```
+
+> ✅ Simple and no dependencies, but lacks flexibility and observability.
+
+---
+
+## 🔁 2. **Using Resilience4j Retry**
+
+Resilience4j is a lightweight fault tolerance library inspired by Netflix Hystrix but designed for Java 8 and functional programming.
+
+### Add Dependency:
+
+```xml
+<dependency>
+    <groupId>io.github.resilience4j</groupId>
+    <artifactId>resilience4j-spring-boot2</artifactId>
+</dependency>
+```
+
+### Usage:
+
+```java
+@Retry(name = "myService", fallbackMethod = "fallback")
+public String callRemoteService() {
+    // logic
+}
+
+public String fallback(Exception e) {
+    return "Fallback response";
+}
+```
+
+### Configuration in `application.yml`:
+
+```yaml
+resilience4j.retry:
+  instances:
+    myService:
+      max-attempts: 3
+      wait-duration: 2s
+```
+
+> ✅ Offers retry, circuit breaker, rate limiter, and bulkhead in one package.
+
+---
+
+## 🧰 3. **Using Project Reactor Retry (for Reactive Apps)**
+
+If you're using **WebFlux** or reactive programming:
+
+```java
+Mono.fromCallable(() -> callRemoteService())
+    .retryWhen(Retry.backoff(3, Duration.ofSeconds(2)))
+    .onErrorResume(e -> Mono.just("Fallback"))
+    .subscribe();
+```
+
+> ✅ Ideal for reactive pipelines, integrates well with Reactor.
+
+---
+
+## 🧪 4. **Using AOP (Aspect-Oriented Programming)**
+
+You can create a custom retry aspect using Spring AOP:
+
+```java
+@Aspect
+@Component
+public class RetryAspect {
+
+    @Around("@annotation(RetryableCustom)")
+    public Object retry(ProceedingJoinPoint pjp) throws Throwable {
+        int attempts = 0;
+        int maxAttempts = 3;
+        while (true) {
+            try {
+                return pjp.proceed();
+            } catch (Exception e) {
+                attempts++;
+                if (attempts >= maxAttempts) throw e;
+                Thread.sleep(1000);
+            }
+        }
+    }
+}
+```
+
+> ✅ Gives you full control and can be customized for logging, metrics, etc.
+
+---
+
+## 🧩 5. **Using External Tools (e.g., Kubernetes, Istio)**
+
+For microservices, retries can be handled at the **infrastructure level**:
+
+- **Kubernetes**: Liveness/readiness probes + restart policies.
+- **Istio**: Retry policies at the service mesh level.
+- **API Gateways**: Some gateways support retry policies.
+
+> ✅ Offloads retry logic from the app, but adds operational complexity.
+
+---
+
+Would you like a comparison table or a recommendation based on your specific use case (e.g., microservices, reactive, cloud-native)?
+
+
+1. Building a Spring Boot Project from Scratch
+To build a Spring Boot project from scratch:
+
+Initialize the Project:
+
+Use Spring Initializr to generate the base project.
+Choose dependencies like Spring Web, Spring Data JPA, Spring Boot DevTools, etc.
+Project Structure:
+
+Create packages like controller, service, repository, model, and config.
+Application Properties:
+
+Configure application.properties or application.yml for DB, server port, etc.
+Entity and Repository:
+
+Define JPA entities and interfaces extending JpaRepository.
+Service Layer:
+
+Implement business logic in service classes.
+Controller Layer:
+
+Expose REST endpoints using @RestController.
+Run the Application:
+
+Use mvn spring-boot:run or run the main class.
+
+
+2. Circuit Breaker
+A Circuit Breaker is a design pattern used to detect failures and encapsulate the logic of preventing a 
+failure from constantly recurring.
+
+Purpose: Prevent cascading failures in microservices.
+Libraries: Resilience4j, Hystrix (deprecated).
+States:
+Closed: Requests flow normally.
+Open: Requests are blocked for a time.
+Half-Open: Limited requests are allowed to test recovery.
+
+3. @SpringBootApplication Annotation
+
+The @SpringBootApplication annotation is a meta-annotation in Spring Boot that simplifies the configuration of a Spring application. It is one of the most important annotations in a Spring Boot project, 
+and it combines three key annotations into one.
+
+
+Let’s explore each of these:
+
+1. @Configuration
+Marks the class as a source of bean definitions.
+Equivalent to an XML configuration file in traditional Spring.
+Allows you to define beans using @Bean methods.
+@Bean
+public MyService myService() {
+    return new MyServiceImpl();
+}
+
+
+2. @EnableAutoConfiguration
+Tells Spring Boot to automatically configure your application based on the dependencies present in the classpath.
+For example, if spring-boot-starter-web is on the classpath, it configures a Tomcat server and Spring MVC.
+You can exclude specific auto-configurations if needed:
+@SpringBootApplication(exclude = { DataSourceAutoConfiguration.class })
+
+3. @ComponentScan
+Enables component scanning so that Spring can discover and register beans 
+(@Component, @Service, @Repository, @Controller) in the same package or sub-packages.
+You can customize the base packages:
+@ComponentScan(basePackages = "com.example.myapp")
+
+🧠 Why Use @SpringBootApplication?
+Convenience: Reduces boilerplate configuration.
+Convention over configuration: Works well with Spring Boot’s philosophy.
+Centralized configuration: Keeps your main class clean and readable.
+This is a convenience annotation that combines:
+
+@Configuration: Marks the class as a source of bean definitions.
+@EnableAutoConfiguration: Enables Spring Boot’s auto-configuration.
+@ComponentScan: Scans for components in the package.
+
+4. Code Quality Review
+Code Quality Review involves checking:
+
+Code readability and naming conventions
+Proper exception handling
+Unit test coverage
+Code smells using tools like SonarQube
+Static analysis with Checkstyle, PMD, or SpotBugs
+Validation:
+
+Peer reviews via pull requests
+Automated CI pipelines with quality gates
+
+5. Communication Between Services
+REST API using RestTemplate or WebClient
+Message Queues like RabbitMQ or Kafka
+gRPC for high-performance communication
+Service Discovery with Eureka or Consul
+
+6. Fetching Data from Multiple Services
+Use asynchronous calls with CompletableFuture or WebClient.
+Aggregate responses in a composite service.
+Use circuit breakers to handle failures gracefully.
+Optionally use API Gateway for orchestration.
+
+7. Databases Used & 2nd Highest Salary Query
+Databases: MySQL, PostgreSQL, MongoDB, Redis
+
+SQL Query for 2nd Highest Salary:
+SELECT MAX(salary) AS SecondHighestSalary
+FROM employee
+WHERE salary < (SELECT MAX(salary) FROM employee);
+
+
+8. Request and Response Flow in Spring Boot
+Client sends HTTP request
+DispatcherServlet receives and routes it
+Controller processes the request
+Service Layer handles business logic
+Repository Layer interacts with DB
+Response is returned back through the same layers
+9. Cloud Usage
+Yes, commonly used:
+
+AWS: EC2, S3, RDS, Lambda
+Azure: App Services, Cosmos DB
+GCP: Cloud Run, Firestore
+10. Docker and Deployment Flow
+Docker:
+
+Containerization tool to package app with dependencies.
+Use Dockerfile to define image.
+Build with docker build, run with docker run.
+Deployment Flow:
+
+Build Spring Boot JAR
+Create Docker image
+Push to Docker Hub or ECR
+Deploy using Kubernetes, ECS, or Docker Compose
+
+
+how to make REST API calls using both RestTemplate and WebClient in Spring Boot.
+
+✅ 1. Using RestTemplate (Synchronous)
+📌 Example: GET Request to Fetch User Details
+import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestTemplate;
+import org.springframework.http.ResponseEntity;
+
+@Service
+public class UserService {
+
+    private final RestTemplate restTemplate = new RestTemplate();
+
+    public String getUserDetails() {
+        String url = "https://jsonplaceholder.typicode.com/users/1";
+        ResponseEntity<String> response = restTemplate.getForEntity(url, String.class);
+        return response.getBody();
+    }
+}
+
+🔧 Configuration (Optional Bean)
+@Bean
+public RestTemplate restTemplate() {
+    return new RestTemplate();
+}
+
+
+✅ 2. Using WebClient (Asynchronous & Reactive)
+📌 Example: GET Request to Fetch User Details
+
+import org.springframework.stereotype.Service;
+import org.springframework.web.reactive.function.client.WebClient;
+import reactor.core.publisher.Mono;
+
+@Service
+public class UserService {
+
+    private final WebClient webClient = WebClient.create();
+
+    public Mono<String> getUserDetails() {
+        return webClient.get()
+                .uri("https://jsonplaceholder.typicode.com/users/1")
+                .retrieve()
+                .bodyToMono(String.class);
+    }
+}
+
+
+
+🔧 Configuration (Optional Bean)
+@Bean
+public WebClient.Builder webClientBuilder() {
+    return WebClient.builder();
+}
+
+
+🆚 RestTemplate vs WebClient
+Feature	RestTemplate	WebClient
+Type	Synchronous	Asynchronous/Reactive
+Performance	Blocking	Non-blocking
+Spring Support	Deprecated (future)	Preferred in Spring 5+
+Use Case	Simple apps	Reactive, scalable apps
+
+
+
+
+Spring boot
+
+1. What is dependence injection?
+
+2. How handle exceptions globally
+
+3. Difference between controller nd rest controller?
+
+4. How to validate the inputs for a request?
+
+
+Core Java
+
+What are different types of parallel process in java ?
+
+What is ExecutorService?
+
+hashMap vs Concurrent hasMap ?
+
+Concurrent hashmap when to use ?
+
+Difference between normal map & flatmap ?
+
+What happens with resources try block?
+
+What is happens in equals and hashcode method  ?
+
+How interact between 2 microservices?
+
+Difference between array list and linked list ?
+
+Difference between comparator and comparable?
+
+Devops & cloud
+
+1. What are things you did in cloud ?
+
+2. How to deploy a application in aws ?
+
+Extra
+
+1. How to create singleton desgin pattern?
+
+1. Do you able to handle team and any experience ?
+
+2. How you check there code quality?

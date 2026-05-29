@@ -1,0 +1,11 @@
+Explain about new project and challenges in it 
+How handle communication from spring boot service to GCP and storing in buckets?
+How another org person can interact our GCP tables or services?
+How GCP can use Azure tables 
+How Azure can use AWS tables 
+How Aws can use GCP tables 
+How you created trigger in DB 
+Can SQL hit the HTTP end point ?
+How to do oath with spring ?
+How JWT token is used and where it is setting things ?
+What is @primary and @qulifer?

@@ -1,0 +1,210 @@
+1. what is the difference between docker image and container.
+Docker Image: A read-only template with instructions for creating a container. It includes the application code, libraries, 
+and dependencies.
+Docker Container: A runtime instance of an image. It’s a live, executable environment where your application runs.
+
+2. what are the layers of Image.
+Docker images are built in layers. Each command in a Dockerfile (like RUN, COPY) creates a new layer. These layers are:
+Base Layer (e.g., OS like Ubuntu)
+Dependency Layer (e.g., Java, Python)
+Application Layer (your app code)
+Configuration Layer (environment variables, ports)
+
+3. how to store data to the same name table to 2 different databases in one time.
+Use a service layer in Java that:
+
+Opens two DB connections.
+Executes the same insert query on both.
+Handles transactions and rollback if one fails.
+
+4. why wait(), notify(), notifyall() are in object class
+These methods are in Object because every object in Java has a monitor (lock). 
+Threads interact with this monitor using these methods for inter-thread communication.
+
+5. how to get xml and json in request and process with one api
+
+@PostMapping(value = "/data", consumes = {MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE})
+public ResponseEntity<?> handleData(@RequestBody MyModel model) {
+    // process model
+}
+
+6. I have voter details in .csv with id, name, votedTo(party name), booth num
+how to identify fraudulant voter(if voter casted his vote in 2 different booth) 
+and find out the political party which has got highest votes.(using Java code).
+
+7. I have voter details with id, name, votedTo(party name), booth num
+how to identify fraudulant voter and find out the political party which has got highest votes.(using sql).
+
+-- Fraudulent voters
+SELECT id FROM voters GROUP BY id HAVING COUNT(DISTINCT booth_num) > 1;
+
+-- Party with highest votes
+SELECT votedTo, COUNT(*) as vote_count 
+FROM voters 
+GROUP BY votedTo 
+ORDER BY vote_count DESC 
+LIMIT 1;
+
+ 
+8. and 2 qustions are kind of designing the models and relations
+ 
+ 
+9 .difference between synchronized block and synchronized method
+
+Synchronized Method: Locks the entire method.
+Synchronized Block: Locks only a portion of code, allowing finer control and better performance.
+ 
+10. how to reduce the time in response in rest services
+Use caching (e.g., Redis)
+Optimize DB queries
+Use pagination
+Compress responses (GZIP)
+Asynchronous processing
+ 
+11. @transactional
+Ensures that a method executes within a transaction. If any exception occurs, the transaction is rolled back.
+
+12. deployement of microservices
+Use Docker + Kubernetes
+CI/CD pipelines (Jenkins, GitHub Actions)
+Service discovery (Eureka)
+API Gateway (e.g., Spring Cloud Gateway)
+
+
+13. how to make object as key in collections
+Override equals() and hashCode() in your object class to use it as a key in HashMap.
+
+14.print the name of department where employess are more then 25 and the tables are as follow
+ 
+employee- id, name, dept id
+ 
+department -id, deptname
+
+
+SELECT d.deptname 
+FROM department d
+JOIN employee e ON d.id = e.dept_id
+GROUP BY d.id, d.deptname
+HAVING COUNT(e.id) > 25;
+
+15.if 2 people update one table then and you dont want any overriding then how will u implement
+Prevent Overriding in Concurrent Updates
+Use:
+
+Optimistic Locking: Version field in DB.
+Pessimistic Locking: Lock the row during transaction.
+ 
+16.difference between EC2 and ECS.
+EC2: Virtual machine in AWS.
+ECS: Container orchestration service to run Docker containers.
+ 
+17. Eden memory space
+Part of JVM's Young Generation memory. Objects are first allocated here. 
+If they survive GC, they move to Survivor and then Old Gen.
+ 
+18. how authentication and authorization is implemented
+Authentication: Verifies identity (e.g., login).
+Authorization: Grants access to resources (e.g., roles/permissions).
+ 
+19. API Gateway
+Acts as a single entry point for microservices. Handles routing, rate limiting, authentication, etc.
+
+20. distributed transaction
+Used when multiple services/databases are involved in a single transaction.
+
+2PC (Two-Phase Commit)
+SAGA Pattern (preferred in microservices)
+
+Today 
+
+1. create 3 class emp, dept, rules - inter link them
+2. What is the super class of all in java - Objects
+3. What all default methods in objects 
+4. create emp class , 2 objects as same and compare both objects without hashcode change  
+5.create emp class , 2 objects as same and compare both objects with hashcode change
+6. create hashmap and add 1 key nd value, update the keyname nd do get by old key name
+
+employee dept, role,
+
+class EMP{
+
+private String empName;
+private Int empId;
+private Date dateOfBirth;
+@onetoonemapping
+private String deptName;
+@onetomanymappy
+private String role;
+
+//setter and getters
+
+
+}
+
+class Dept{
+
+private String deptName;
+private Int deptId;
+
+}
+
+class Role{
+
+private String roleName;
+private Int roleId;
+}
+
+
+
+java.lang
+
+
+emp 
+
+emp id, emp name;
+
+4 methods - 2 set , 2 get
+
+
+emp1 
+
+emp1 = 1,virat;
+emp2 = 1,virat;
+
+emp1.equals.emp2 
+
+emp 
+
+emp id, emp name;
+
+4 methods - 2 set , 2 get , 1 hashcode 
+
+
+emp1 
+
+emp1 = 1,virat;
+emp2 = 1,virat;
+
+emp1.equals.emp2 
+
+
+
+hashmap - emp1,comp
+emp2
+
+gethashmapp(emp1);
+
+
+
+1.Create Thread Pool 
+2.ForkJoinPool
+3.Immutable data carrier class??
+4.Feign Clients
+
+
+RULE_DEFINITION_HEARTBEAT_INTERVAL_MS=3000
+RULE_DEFINITION_MAX_POLL_INTERVAL_MS=300000
+RULE_DEFINITION_MAX_POLL_RECORDS=50
+RULE_DEFINITION_REQUEST_TIMEOUT_MS=60000
+RULE_DEFINITION_SESSION_TIMEOUT_MS=30000
+RULE_DEFINITION_TOPIC_NAME=aware-rule-definition-topic2124

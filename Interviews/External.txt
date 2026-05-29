@@ -1,0 +1,301 @@
+06-02
+TCS
+
+Tanveer 
+Communication between apps?
+How to debug issues in microservice?
+How to directly upload to s3 ?
+
+Bharath 
+What is strings ?
+Where data is storage for string ?
+What happens s1 ="sai" , s2 = new("s1") where storage ?
+Which will excutes 1st in hashmap, equals or hashcode ?
+what happens if hashcode returns 1 ?
+How to create array list for java 8 other than new ArraysList<>();?
+What is singleton in java ? 
+What is difference beteween enum and enumartion ?
+
+What are different types of anatations you used in spring boot?
+What auth methods used in spring boot and JWT how it work internally ?
+How to hide one filed in response Dto of spring boot like emp id or mobile no?
+
+What happen in sql select * from emp 1 = 1 ;
+
+What is mirror in maven ?
+
+
+07-02
+T-Mobile 
+Flow career
+What auth methods used in spring boot and JWT how it work internally ?
+How do you desgin a chatbot application ?
+Which clouds you used and what services you used ?
+Write a springboot restapi for deleteing id and returning message with status code ?
+How you handle production deployment in k8 ?
+
+How you handle team if new person is not supported?
+
+07-02
+Marriot
+Intenv
+Write a progaram to apped the String s1 = "abc", s2 = "xcuyz", output = aXbCcUYZ
+
+Desgin a stock maket app with 10k users and 1 user can buy only 1000 stocks ? if collusion of same customer buy same stocks ? 
+
+How do you make 3 microservices for order managment, payment, inventory 
+
+SAGA patterns?
+
+N+1 problem in queries for author recent book ?
+select a FROM Author a 
+LEFT JOIN FETCH a.books b 
+WHERE b.publishedAt = (
+ SELECT MAX(b2.publishedAt) from Book b2 where b2.authorid = a.id);
+
+how do you handle logs of old data for million of logs?
+
+Write a batch script for adding sonarqube to ci/cd?
+
+Write a lamda function of aws ?
+
+How do handle production deployment without downtimes ?
+
+If ci/cd is taking 45 times of times how to reduce it ?
+
+AOP in spring boot 
+
+AOP to handle JWT token - @before 
+
+@primary and @qulafier with example ?
+
+about views and indexs in sql ?
+
+how to do changes on fly for db changes in deployment ?
+
+what are s3 menthods for aws s3 sdk in java?
+
+
+09-02
+Deliotte
+
+Write a singleton program for company with 2 fileds?
+Make singleton immutable?
+Is enum class or datatype ?
+Which class is the best immutable ?
+Lets have a class Suppliers has id, name ? it has 15 objects and do stream opearation to find out if 1d == name in the list?
+How do you compare object a has 15 fildes and b has 15 fileds ?
+Override methods to comapare objects code?
+Write a hashcode logic and what will be retruned everytime ?
+
+How to write gloabal execption handler ?
+How many entities need to do many to many mapping ?
+
+Write a basic ciruct breaker code for spring boot ?
+How you get the values from application properties to service class?
+
+Write all test case for division methond from calcuation service which has a clacution expection ?
+
+How logs are stored in gcp from pods ?
+How to secure a bucket of entriprise ?
+
+Accenature 
+
+What is IOT ?
+
+What are types of inhertiance in java?
+
+Why not multipul inhertiance and how to slove it with example ?
+
+Did you work on mutlithreading ?
+
+What is parallel stream ?
+
+Difference between parallel strems and stream ? what is the core changes ?
+
+Why monalatical arch is better than microservice ?
+
+How to convert noraml service to microservice ?
+
+Different TCS 
+
+difference between map and flatmap ?
+
+what is reduce in streams?
+
+How to debug stream if we have more operations in it ?
+
+What is the use of having in SQL ?
+
+What are method references?
+
+
+T-Mobile
+2nd round - 18-02
+Tell me about project and proud moment in your recent times ?
+How your using JWT in your project ?
+Who is the provider for JWT tokens ?
+How do you pass same jwt token to 2 different microservices ?
+What is authentatican and authorization ?
+How your doing logging for your applications ?
+How you impelemented trace id and span id ?
+Logs checking ?
+How to use interceptor in your project ?
+
+How you configurated SQL and NOSQL passwords in your application ?
+For SQL can we use without secreats or by any access roles of colud?
+How you mange your LLMS ?
+How your using AI in your project ?
+Difference between genai and agentic ai ?
+How you added swagger in spring boot?
+If you get 400 erros or 500 erros from backend how do you check those ?
+What types of retries you used and how you configurated it ?
+How to do retry logics in spring code and also implement exponational ?
+Circut breaker implemation ?
+
+In UI how data is fetch from backend ?
+
+
+Principal global - 20-2
+
+More on AWS 
+What is api gatway ?
+How you handle auth in api gateway ?
+How you handle auth with api gateway with your lamda ?
+Design a cloud job to pull data from onprem server and convert that db data into csv file and upload to s3.
+
+
+What is difference between mutli az and mutli region ?
+What is read replica for DB?
+How to add lamada provisions ?
+How you handle if many request for different lamdas in same account nd some lamdas are responding slow ?
+
+
+How you convert molitic to microservice?
+Tell me about circut braker ?
+Write stream and sql query to find from a employee dto list and table who is 2nd height salary in each dept ?
+
+How you hanlde your team ?
+How you desgin your new features ?
+What about scurm master and DA for your project ?
+
+Wells Fargo - 26/03/2026 - L1
+
+Tell me about yourself ?
+How microservices works internally ?
+What is the difference if we do same in microservice and monolithical ?
+How to do you ensure in disturbed system all services are covered ?
+How do you call one service to another services in microservice?
+How to handle new features in microservice ? if another services in not ready with new feature how you handle it ?
+
+How messaging is guaranteed in kafka ?
+How to you ensure all messgaes sent in kafka?
+How do we achive realtime in kafka ?
+
+How ci/cd works from code push to deployments ?
+How do you handle zero down time?
+
+can you talk about threads ?
+
+
+In which factors you can say aws is better than azure and gcp and vicevars ?
+What are the major changalleges in cloud for java developer?
+
+When to use SQL and NOSQL ?
+How to manage more reads and inserts without effecting performance ?
+
+Capgemini - 27/3/26 - 11:30 
+
+Tell me about your projects and overall experience ?
+
+whether your projects is client side or server side arch ?
+how you microservice communicate to each another ?
+
+Spring boot write a controller class for customer entity which should have 2 methods create and get ?
+What are the naming convections to be followed in rest and uri 
+Which annotations used for handshake with UI and spring boot ?
+
+What is difference between array list and hash list ? why we use it and which is faster and easier ?
+Where you will store customer data in array list or hash list ?
+
+Which version of java nd spring boot ? and which versions are complicatedly for each ?
+
+Maven 
+when to use pool of dependency and dependences in spring boot applications?
+What is the scope of maven ?
+How do you create airtificat from maven and how you write the versions for it ?
+What type of dependices used for databases ?
+
+
+In ci/cd where the jar files stored ? 
+
+What is the 1st line in docker you used for docker image build of spring boot?
+
+
+which db used ?
+which cloud you used recently ?
+
+
+Deloitte - 28/03/26 - 12 pm
+java code to implement simple cache and ttl 
+
+Deloitte - 30/3/26 - 5:30 pm
+Tell me about yourself and project you worked on?
+
+What is transit keyword in java ?
+Tell me about spring cloud ?
+
+Tell me about design patterns in spring boot not builder ?
+
+What type of api gateway used in spring boot ?
+How do you configure rate limter in spring boot?
+
+
+What is serialized ?
+What is deserialized?
+
+Write a java code for AABBBDDD -> A2B3D4 without streams 
+
+What is Cassandra in CAP ? and how to make it more consistent ?
+
+What are the services you used in aws ? tell me about lambda ?
+
+what are features of java 17 and java 21 ?
+
+Wipro - 31/3/26 - 10:30 am
+
+Tell me about how you work in day to day tasks?
+How you divided your tasks?
+How do you convert requirements from product team to technical thing ?
+What is difference between functional and non-functional requirements and examples ?
+
+How do you come up with which design should be used in your microservice?
+
+What are the features of java 11,17, 21 used recently in your projects ?
+How collections and concurrency is used in day to day tasks?
+
+How does spring boot starts internally ?
+How to decrease the start up time for spring boot?
+How your working on versioning of new APIs for rest ?
+How are implementing fallback for issues ?
+How do you configure circuit breaker in spring boot ?
+
+How your ci/cd works internally ?
+How do you convert manually tasks to automation using java ?
+
+How your implementing retry with Kafka ?
+How your dealing dead letter queues ?
+
+How do find in production which service is causing issues and time taking 
+
+Wipro AI , 12/03/26
+When to use optimtic and permstic lock in jpa microservice?
+
+Wells Fargo - 31/03/2026 - 6:30 pm - L2
+
+Tell me more about arch ?
+
+How do you handle if any production feature is not working after your deployment ?
+
+How do you build full things on aws from coding to deployment?
+Any experience on AWS bedrock and sagemaker ?
